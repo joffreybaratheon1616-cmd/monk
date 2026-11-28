@@ -1,0 +1,13 @@
+{
+  "language": "🌐 Select Language",
+  "selected": "Selected",
+  "timers": "⏱️ 2FA Timers",
+  "language_button": "🌐 Language",
+  "timer_title": "⏱️ 2FA RESET TIMER MANAGER",
+  "no_timers": "No timer records yet.",
+  "refresh": "Refresh Timers 🔄",
+  "back": "Back 🔙",
+  "force_join": "🚀 JOIN REQUIRED",
+  "join_confirm": "I Have Joined ✅",
+  "cancel": "Cancel"
+}
