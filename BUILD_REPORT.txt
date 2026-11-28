@@ -1,0 +1,30 @@
+NEWPVT MONGODB FINAL BUILD REPORT
+=================================
+
+Delivered scope:
+- Existing source tree retained and modified incrementally.
+- Main Menu: 2FA Timers and Language buttons placed in a side-by-side row immediately above My Packs, preserving the existing admin visibility gate.
+- TwoFA menu: Reset 2FA and 2FA Timers added; existing Check/Enable/Change/Remove actions retained.
+- Reset guidance: official Telegram recovery path, Continue/Cancel, no false timer or success claim. The supplied recording displays a 7-day wait in that specific no-recovery-email screen; code tells users to follow the account-specific value shown by Telegram.
+- Timer manager: shared entry point and MongoDB list display. Full per-account discovery/refresh and timer creation are not implemented.
+- Language: English/Hindi/Russian/Bangla/Urdu selection; per-user preference is stored in MongoDB when configured and legacy JSON fallback otherwise. Translations cover the new screens, not every existing interface.
+- MongoDB: asynchronous connection/index layer, metadata migration script, backup, and full legacy registry preservation in meta_state. Legacy synchronous load_meta/save_meta calls are not globally migrated.
+- VPS: .env.example, Ubuntu deployment notes, systemd unit.
+- Original archive retained under backups/newpvt-main-original.zip.
+
+Verification:
+- Python compileall: PASS.
+- Added static tests: 4 passed.
+- Full existing pytest suite: NOT RUN TO COMPLETION. Collection failed because Pyrogram is not installed in the build environment (ModuleNotFoundError: pyrogram).
+- MongoDB integration/migration: NOT RUN; no MongoDB URI/service supplied.
+- Telegram live workflows: NOT RUN.
+- VPS deployment: NOT VERIFIED.
+- ZIP integrity: checked during packaging.
+
+Not implemented:
+- Force Join configuration/enforcement.
+- Owner-only channel/group audit.
+- 5/6-digit OTP extraction expansion.
+- Full translation coverage.
+- Complete MongoDB cutover for all legacy metadata calls.
+- Full reset/eligibility timer automation and per-account refresh.
